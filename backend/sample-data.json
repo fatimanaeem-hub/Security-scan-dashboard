@@ -1,0 +1,293 @@
+{
+  "demo_example_com": [
+    {
+      "scan_id": "demo-001",
+      "Domain": "example.com",
+      "A_Records": [
+        "192.0.2.10"
+      ],
+      "MX_Records": [
+        "10 mail.example.com"
+      ],
+      "TXT_Records": [
+        "v=spf1 mx -all"
+      ],
+      "NS_Records": [
+        "ns1.example.com",
+        "ns2.example.com"
+      ],
+      "Subdomains": [
+        "api.example.com",
+        "admin.example.com",
+        "dev.example.com",
+        "mail.example.com"
+      ],
+      "SSL_Certificates": {
+        "example.com": {
+          "ip": "192.0.2.10",
+          "subject": "CN=example.com",
+          "issuer": "Example CA",
+          "notBefore": "2026-11-01",
+          "notAfter": "2027-11-01"
+        },
+        "api.example.com": {
+          "ip": "192.0.2.11",
+          "subject": "CN=api.example.com",
+          "issuer": "Example CA",
+          "notBefore": "2026-11-01",
+          "notAfter": "2027-06-15"
+        },
+        "admin.example.com": {
+          "ip": "192.0.2.12",
+          "subject": "CN=admin.example.com",
+          "issuer": "Example CA",
+          "notBefore": "2026-11-01",
+          "notAfter": "2027-11-01"
+        },
+        "dev.example.com": {
+          "ip": "192.0.2.13",
+          "subject": "CN=dev.example.com",
+          "issuer": "Example CA",
+          "notBefore": "2026-11-01",
+          "notAfter": "2027-06-15"
+        }
+      },
+      "Web_Services": {
+        "example.com": {
+          "status": 200,
+          "title": "Home",
+          "technologies": [
+            "Nginx",
+            "React"
+          ]
+        },
+        "api.example.com": {
+          "status": 200,
+          "title": "API",
+          "technologies": [
+            "Express",
+            "Node.js"
+          ]
+        },
+        "admin.example.com": {
+          "status": 403,
+          "title": "Forbidden",
+          "technologies": [
+            "Nginx"
+          ]
+        },
+        "dev.example.com": {
+          "status": 302,
+          "title": "Login",
+          "technologies": [
+            "Apache",
+            "PHP"
+          ]
+        }
+      },
+      "Nmap_Results": {
+        "192.0.2.10": {
+          "hostname": "example.com",
+          "ports": [
+            "80/tcp",
+            "443/tcp"
+          ]
+        },
+        "192.0.2.11": {
+          "hostname": "api.example.com",
+          "ports": [
+            "80/tcp",
+            "443/tcp",
+            "8080/tcp"
+          ]
+        },
+        "192.0.2.12": {
+          "hostname": "admin.example.com",
+          "ports": [
+            "443/tcp"
+          ]
+        },
+        "192.0.2.13": {
+          "hostname": "dev.example.com",
+          "ports": [
+            "22/tcp",
+            "443/tcp"
+          ]
+        },
+        "192.0.2.14": {
+          "hostname": "mail.example.com",
+          "ports": [
+            "25/tcp",
+            "587/tcp"
+          ]
+        }
+      },
+      "Vulnerabilities": {
+        "example.com": [
+          {
+            "template": "missing-hsts-header",
+            "severity": "info",
+            "type": "http",
+            "url": "https://example.com"
+          }
+        ],
+        "admin.example.com": [
+          {
+            "template": "exposed-login-panel",
+            "severity": "low",
+            "type": "http",
+            "url": "https://admin.example.com/login"
+          }
+        ],
+        "dev.example.com": [
+          {
+            "template": "git-config-exposure",
+            "severity": "medium",
+            "type": "http",
+            "url": "https://dev.example.com/.git/config"
+          },
+          {
+            "template": "directory-listing",
+            "severity": "low",
+            "type": "http",
+            "url": "https://dev.example.com/files/"
+          }
+        ],
+        "api.example.com": [
+          {
+            "template": "swagger-ui-exposed",
+            "severity": "info",
+            "type": "http",
+            "url": "https://api.example.com/docs"
+          }
+        ]
+      }
+    }
+  ],
+  "demo_example_org": [
+    {
+      "scan_id": "demo-002",
+      "Domain": "example.org",
+      "A_Records": [
+        "198.51.100.10"
+      ],
+      "MX_Records": [
+        "10 mail.example.org"
+      ],
+      "TXT_Records": [
+        "v=spf1 mx -all"
+      ],
+      "NS_Records": [
+        "ns1.example.org",
+        "ns2.example.org"
+      ],
+      "Subdomains": [
+        "shop.example.org",
+        "staging.example.org",
+        "mail.example.org"
+      ],
+      "SSL_Certificates": {
+        "example.org": {
+          "ip": "198.51.100.10",
+          "subject": "CN=example.org",
+          "issuer": "Example CA",
+          "notBefore": "2026-11-01",
+          "notAfter": "2027-10-10"
+        },
+        "shop.example.org": {
+          "ip": "198.51.100.11",
+          "subject": "CN=shop.example.org",
+          "issuer": "Example CA",
+          "notBefore": "2026-11-01",
+          "notAfter": "2027-10-10"
+        },
+        "staging.example.org": {
+          "ip": "198.51.100.12",
+          "subject": "CN=staging.example.org",
+          "issuer": "Example CA",
+          "notBefore": "2026-11-01",
+          "notAfter": "2027-10-10"
+        }
+      },
+      "Web_Services": {
+        "example.org": {
+          "status": 200,
+          "title": "Home",
+          "technologies": [
+            "Nginx",
+            "React"
+          ]
+        },
+        "shop.example.org": {
+          "status": 200,
+          "title": "API",
+          "technologies": [
+            "Express",
+            "Node.js"
+          ]
+        },
+        "staging.example.org": {
+          "status": 403,
+          "title": "Forbidden",
+          "technologies": [
+            "Nginx"
+          ]
+        }
+      },
+      "Nmap_Results": {
+        "198.51.100.10": {
+          "hostname": "example.org",
+          "ports": [
+            "80/tcp",
+            "443/tcp"
+          ]
+        },
+        "198.51.100.11": {
+          "hostname": "shop.example.org",
+          "ports": [
+            "80/tcp",
+            "443/tcp",
+            "8080/tcp"
+          ]
+        },
+        "198.51.100.12": {
+          "hostname": "staging.example.org",
+          "ports": [
+            "443/tcp"
+          ]
+        },
+        "198.51.100.13": {
+          "hostname": "mail.example.org",
+          "ports": [
+            "22/tcp",
+            "443/tcp"
+          ]
+        }
+      },
+      "Vulnerabilities": {
+        "shop.example.org": [
+          {
+            "template": "open-redirect",
+            "severity": "medium",
+            "type": "http",
+            "url": "https://shop.example.org/go"
+          }
+        ],
+        "staging.example.org": [
+          {
+            "template": "default-admin-credentials",
+            "severity": "critical",
+            "type": "http",
+            "url": "https://staging.example.org/admin"
+          },
+          {
+            "template": "env-file-exposure",
+            "severity": "high",
+            "type": "http",
+            "url": "https://staging.example.org/.env"
+          }
+        ]
+      }
+    }
+  ]
+}
